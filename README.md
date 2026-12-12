@@ -6,7 +6,7 @@
 ![Market Data Atlas preview](preview.webp)
 
 ## Market Data Atlas
-Explore **1,500,000 synthetic daily mark records** across 1,000 constant-tenor series and 1,500 weekday sessions. Compare five sectors and five tenors, trace the median and P90 spread through time, and inspect fresh, stale and missing quotes. The complete archive ships in five 300,000-row gzip CSVs. The browser uses precomputed aggregates, not a 1.5M-row download on page load.
+Explore **1,500,000 synthetic daily mark records** across 1,000 constant-tenor series and 1,500 weekday sessions. Start from the sector-by-maturity map, select an observation date, and trace the chosen cohort across the median and P90 spread series. The snapshot distinguishes fresh, stale and missing quotes. The complete archive ships in five 300,000-row gzip CSVs. The browser uses precomputed aggregates, not a 1.5M-row download on page load.
 
 [Dataset dictionary and rebuild instructions](Atlas.md) · [Manifest](atlas-manifest.json) · [37,500-row cohort CSV](daily_cohort.csv) · [SQL quality checks](atlas_quality.sql)
 
