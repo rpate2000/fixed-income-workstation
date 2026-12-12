@@ -1,30 +1,27 @@
-# TermStructure · Market Data Atlas
-**A Bloomberg-inspired rates and credit analytics project, built on fictional market data.**
- 
-[Open the live workstation](https://rpate2000.github.io/fixed-income-workstation/) · [Read the methodology](Methodology.md) · [Inspect the preset risk fact](scenario_fact.csv)
+# TermStructure · Index Constitution Lab
+**A fixed-income benchmark governance case study: explain every constituent change from point-in-time evidence.**
 
-![Market Data Atlas preview](preview.webp)
+[Open the live rebalance desk](https://rpate2000.github.io/fixed-income-workstation/) · [Index rulebook](Index-Rulebook.md) · [Full decision ledger](index-decisions.csv.gz) · [Data dictionary](Atlas.md)
 
-## Market Data Atlas
-Explore **1,500,000 synthetic daily mark records** across 1,000 constant-tenor series and 1,500 weekday sessions. Start from the sector-by-maturity map, select an observation date, and trace the chosen cohort across the median and P90 spread series. The snapshot distinguishes fresh, stale and missing quotes. The complete archive ships in five 300,000-row gzip CSVs. The browser uses precomputed aggregates, not a 1.5M-row download on page load.
+![Index Constitution Lab preview](preview.webp)
 
-[Dataset dictionary and rebuild instructions](Atlas.md) · [Manifest](atlas-manifest.json) · [37,500-row cohort CSV](daily_cohort.csv) · [SQL quality checks](atlas_quality.sql)
+## The question
+Which securities qualify for a corporate bond index at a rebalance, and how would operations defend the published list? This edition replaces the earlier stress/replay dashboard with a **constituent eligibility, ranking, weighting and audit workflow**.
 
-## The portfolio question
-Can a bond book lose money while government yields fall? The **Risk-off** preset does exactly that in this example: **+₹14.56 lakh** from rates, **−₹40.02 lakh** from corporate spread widening, and **−₹0.47 lakh** from interaction, for **−₹25.93 lakh** combined. These are modeled changes, not trades, returns or forecasts.
+The release process reads **1.5 million synthetic market mark records** from five partitions. It applies the index rules to 1,000 fictional instrument series across **69 monthly reviews**, generating **69,000 decision records**. The 32-name book has a published reason for each inclusion or exclusion and a maximum 9% issuer-group target weight.
 
-## What you can do
-- **Curve monitor:** inspect eight INR zero-curve nodes and overlay a bear steepener, parallel move or risk-off curve.
-- **Stress desk:** adjust the parallel overlay and corporate spreads, then filter the book by sector. The UI reprices each bond, rather than multiplying duration by a large shock.
-- **Risk and attribution:** see standalone rates/spread moves and the interaction, plus base DV01, CS01, and key-rate contributions.
-- **Position book:** find bonds, sort by loss, sensitivity or value, and export the selected sector with the exact curve and spread shocks.
+## Explore
+- Pick a release and see the cutoff date, eligibility funnel, adds/removals and one-way target turnover.
+- Start with **Jump to largest turnover**. The September 2020 synthetic release had six adds, six removals and 18.84% one-way target turnover. Select a removed bond to inspect its cutoff mark, fresh quote count, ranking and weights.
+- Download the decision file for BI work or reproduce the release from the complete underlying archive.
 
-## Reproduce and audit
+## Rebuild and check
 ```sh
+python verify_atlas.py
+python build_index.py
 python -m unittest -v
-python engine.py
 python -m http.server 8080
 ```
-Then open localhost:8080. The standard-library Python engine generates the JavaScript input payload and the scenario fact CSV, which the included [SQL audit](risk_rollup.sql) reconciles by scenario. The browser price engine is written separately for instant repricing. Each CSV uses a documented grain; do not sum base present value across scenarios. See [Methodology](Methodology.md) for assumptions and suggested BI model.
+Open localhost:8080. The Python scripts use only the standard library. Use `audit_index.sql` after importing the decision CSV to audit the key controls. The earlier 12-bond pricing engine remains in repository history/source, but is not part of this live dashboard.
 
-Synthetic curves, fictional issuers and a hypothetical book. Independent portfolio work, not affiliated with Bloomberg. No subscriptions, live market data or real holdings required.
+No live benchmark membership, real bond prices, claims of investment performance, or affiliation with Bloomberg.
