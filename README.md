@@ -1,9 +1,14 @@
-# TermStructure · Fixed Income Workstation
+# TermStructure · Market Data Atlas
 **A Bloomberg-inspired rates and credit analytics project, built on fictional market data.**
  
 [Open the live workstation](https://rpate2000.github.io/fixed-income-workstation/) · [Read the methodology](Methodology.md) · [Inspect the preset risk fact](scenario_fact.csv)
 
-![Fixed Income Workstation preview](preview.webp)
+![Market Data Atlas preview](preview.webp)
+
+## Market Data Atlas
+Explore **1,500,000 synthetic daily mark records** across 1,000 constant-tenor series and 1,500 weekday sessions. Compare five sectors and five tenors, trace the median and P90 spread through time, and inspect fresh, stale and missing quotes. The complete archive ships in five 300,000-row gzip CSVs. The browser uses precomputed aggregates, not a 1.5M-row download on page load.
+
+[Dataset dictionary and rebuild instructions](Atlas.md) · [Manifest](atlas-manifest.json) · [37,500-row cohort CSV](daily_cohort.csv) · [SQL quality checks](atlas_quality.sql)
 
 ## The portfolio question
 Can a bond book lose money while government yields fall? The **Risk-off** preset does exactly that in this example: **+₹14.56 lakh** from rates, **−₹40.02 lakh** from corporate spread widening, and **−₹0.47 lakh** from interaction, for **−₹25.93 lakh** combined. These are modeled changes, not trades, returns or forecasts.

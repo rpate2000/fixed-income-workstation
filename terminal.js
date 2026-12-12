@@ -29,11 +29,11 @@
    const W=Math.max(255,Math.round($('curve-chart').clientWidth)), H=176, L=39,R=15,T=13,B=25;
    const lo=Math.floor(Math.min(...ys,...sh)*2)/2, hi=Math.ceil(Math.max(...ys,...sh)*2)/2;
    const x=i=>L+i*(W-L-R)/(ten.length-1),y=v=>H-B-(v-lo)*(H-B-T)/(hi-lo);
-   const grid=[0,.25,.5,.75,1].map(f=>{const v=lo+(hi-lo)*f;return '<path d="M'+L+' '+y(v)+'H'+(W-R)+'" stroke="#3b4947"/><text x="'+(L-5)+'" y="'+(y(v)+3)+'" text-anchor="end">'+n(v,1)+'%</text>';}).join('');
+   const grid=[0,.25,.5,.75,1].map(f=>{const v=lo+(hi-lo)*f;return '<path d="M'+L+' '+y(v)+'H'+(W-R)+'" stroke="#d6e2e0"/><text x="'+(L-5)+'" y="'+(y(v)+3)+'" text-anchor="end">'+n(v,1)+'%</text>';}).join('');
    const point=(ys,c,extra)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2.2" '+extra+' points="'+ys.map((z,i)=>x(i)+','+y(z)).join(' ')+'"/>';
    $('curve-chart').innerHTML='<svg role="img" aria-label="Base and shocked zero rates by equally spaced tenor label. Select a tenor for exact rates." viewBox="0 0 '+W+' '+H+'">'+grid+
-     '<path d="M'+x(curr)+' '+T+'V'+(H-B)+'" stroke="#647b73" stroke-dasharray="3 3"/>'+point(ys,'#aebfba','stroke-dasharray="4 4"')+point(sh,'#ffd185','')+
-     '<circle cx="'+x(curr)+'" cy="'+y(sh[curr])+'" r="5" fill="#ffd185"/>'+
+     '<path d="M'+x(curr)+' '+T+'V'+(H-B)+'" stroke="#4d6c6c" stroke-dasharray="3 3"/>'+point(ys,'#558176','stroke-dasharray="4 4"')+point(sh,'#07516b','')+
+     '<circle cx="'+x(curr)+'" cy="'+y(sh[curr])+'" r="5" fill="#07516b"/>'+
      ten.map((v,i)=>'<text x="'+x(i)+'" y="'+(H-5)+'" text-anchor="middle">'+tenor(v)+'</text>').join('')+'</svg>';
    $('tenor-reading').textContent=tenor(ten[curr])+' · '+n(ys[curr])+'% base → '+n(sh[curr])+'% shocked ('+bp(liveShock[curr])+')';
  }
