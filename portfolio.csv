@@ -1,0 +1,13 @@
+id,issuer,sector,years,coupon_pct,spread_bp,face_lakh
+GOV-01,Reference Treasury,Government,1,6.30,0,65
+GOV-03,Reference Treasury,Government,3,6.80,0,115
+GOV-05,Reference Treasury,Government,5,7.05,0,155
+GOV-10,Reference Treasury,Government,10,7.25,0,235
+GOV-15,Reference Treasury,Government,15,7.45,0,110
+BNK-02,Mariner Bank,Financials,2,7.55,84,105
+BNK-07,Mariner Bank,Financials,7,8.15,115,145
+FIN-04,Cobalt Finance,Financials,4,8.85,180,72
+UTL-05,North Grid,Utilities,5,8.02,108,108
+UTL-10,North Grid,Utilities,10,8.55,138,126
+IND-03,Canopy Works,Industrials,3,8.82,172,76
+IND-12,Canopy Works,Industrials,12,9.65,223,97
